@@ -45,7 +45,8 @@ UPDATE translation_tasks
  WHERE id = (
    SELECT t.id FROM translation_tasks t
     WHERE ((t.status = 'pending' AND t.available_at <= now())
-        OR (t.status = 'running' AND t.locked_until < now()))          -- expired lease = crashed worker
+        OR (t.status = 'running' AND t.locked_until < now()           -- expired lease = crashed worker
+            AND t.attempts < t.max_attempts))                             -- ...unless it crashed too often
       AND (SELECT count(*) FROM translation_tasks r                       -- per-user limit
             WHERE r.owner_id = t.owner_id AND r.status = 'running'
               AND r.locked_until > now() AND r.id <> t.id)
@@ -58,7 +59,7 @@ UPDATE translation_tasks
 RETURNING *
 ```
 
-([full query](https://github.com/wise-dream/LinguaStack/blob/722f5d207ed1a06d283b4cc523a427a3fc747de3/backend/internal/queue/repository.go#L31-L54))
+([full query](https://github.com/wise-dream/LinguaStack/blob/e2ba4f3cf1bbb20fd45cad9e866ffcd366c36215/backend/internal/queue/repository.go#L34-L57))
 
 The statement runs inside a transaction that first takes `pg_advisory_xact_lock`. `SKIP LOCKED`
 alone is not enough here. The per-user limit and the one-Ollama rule are checks across *other*
@@ -81,6 +82,9 @@ that has lost its lease cannot change the task.
    10 min, never less than the provider's `Retry-After`). It becomes `failed` once `attempts`
    reaches the limit.
 6. **Shutdown or provider change.** The task goes back to `pending` with the attempt refunded.
+7. **Crash loop.** A task whose lease expired with no attempts left is not claimed again. Before
+   each claim the worker marks it and its project `failed` in one statement and notifies the
+   owner.
 
 ```go
 // MarkProgress: attempts count consecutive failures *without progress*. A book that translates
@@ -141,6 +145,12 @@ during development:
 - **2026-10-22, LS-125.** Four workers per process. Before this, the specification said the
   per-user limit "can be exceeded by at most the number of workers minus one". The advisory lock
   and the one-Ollama rule closed that gap.
+- **2026-12-13, LS-145.** An audit found that crash loops were not bounded. The specification
+  says a reclaimed lease counts as an attempt "so that a task that crashes its worker every time
+  does not loop forever", but the claim query never compared `attempts` with `max_attempts`; only
+  an explicit failure did. In a probe, a task with `max_attempts = 3` was reclaimed six times. The
+  claim now skips such a task, and step 7 above fails it. Shipped in
+  [0.1.0](https://github.com/wise-dream/LinguaStack/releases/tag/v0.1.0).
 
 ## Verification
 
@@ -176,10 +186,8 @@ during development:
 
 ## What is still missing
 
-- **Crash loops are not bounded.** The specification says a reclaimed lease counts as an attempt
-  "so that a task that crashes its worker every time does not loop forever". The claim query
-  never compares `attempts` with `max_attempts`, though; only an explicit failure does. In an
-  audit probe a task with `max_attempts = 3` was reclaimed six times.
+- **Export jobs have no attempt limit.** An export that crashes its worker every time is retried
+  after each lease. Translation tasks are bounded since LS-145.
 - **The heartbeat and lease-loss branches are not covered by tests,** because tests run far
   shorter than a heartbeat interval. Only the `kill -9` run above exercises them.
 - **Translation writes are not fenced by the lease.** A worker that lost its lease can still save

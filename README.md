@@ -66,19 +66,6 @@ A Win+V style clipboard manager for Wayland in Rust. A background daemon keeps t
 
 **Stack:** Rust, Wayland (data-control, layer-shell), iced, SQLite, Linux uinput<br>
 [Repository](https://github.com/wise-dream/CornerClip) · [Engineering note: clipboard ownership](notes/cornerclip-clipboard-ownership.md)
-
-### Veldria
-
-*Release engineering and operations*
-
-My fork of [Veloren](https://veloren.net), the open-source voxel RPG. The game is the Veloren team's work. I built the layer that ships and runs it: releases, servers, accounts and a new login screen.
-
-- A tag builds native Windows and Linux clients in CI. Checks on binaries and licences gate the release, and it is published only after the uploads are verified. The game host verifies the release again and publishes it atomically.
-- Pull-based deploys keep player data safe. A deploy is accepted only when the new server reports the right commit over the game protocol; otherwise data and the previous version are restored automatically. A fault-injection drill passed 27 of 27 checks.
-- A login server with per-player accounts, compatible with the unmodified client protocol, and a rewritten login screen in Rust.
-
-**Stack:** Rust, GitHub Actions, Bash, Python, Docker, nginx, systemd<br>
-[Fork](https://github.com/wise-dream/Veloren) · [Engineering note: the release pipeline](notes/veldria-release-pipeline.md)
 <!-- /portfolio:projects -->
 
 ## Engineering notes
@@ -95,8 +82,6 @@ still missing. Each one separates what was recorded at the time from my reading 
   Idempotent commands, commit-before-broadcast and versioned snapshots in a small chess server.
 - [Keeping the clipboard alive after the app exits](notes/cornerclip-clipboard-ownership.md)  
   Ownership on Wayland's data-control protocol without deadlocking or resurrecting a password.
-- [Builds and deploys that check themselves](notes/veldria-release-pipeline.md)  
-  A release pipeline and pull-based deploys with protocol-level acceptance and automatic rollback, for a fork of a large Rust game.
 <!-- /portfolio:notes -->
 
 ## Measured
@@ -117,12 +102,6 @@ sources.
 - **CornerClip.** Release binary, stripped, fat LTO.<br>
   Result: 14.7 MiB; links only libc, libm and libgcc_s.<br>
   [How it was measured](https://github.com/wise-dream/CornerClip/blob/main/.github/workflows/ci.yml) · 2026-12-10 · `9644a4a`
-- **Veldria.** Production server swap for release 0.1.1, from “Building server…” to “Deployed”.<br>
-  Result: about 40 s, reusing the image already accepted on the test world.<br>
-  [How it was measured](https://github.com/wise-dream/Veloren/commit/8e53ca62d25e) · 2026-12-09 · `8e53ca6`
-- **Veldria.** Rollback drill with a server that crashes and one that reports the wrong version.<br>
-  Result: 27 of 27 checks passed; rolled back in 33 s and 108 s.<br>
-  [How it was measured](https://github.com/wise-dream/Veloren/blob/266229404/distribution/server/test-server/rollback-test.sh) · 2026-12-07 · `2662294`
 <!-- /portfolio:measurements -->
 
 ## Technologies

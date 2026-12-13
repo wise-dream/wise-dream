@@ -1,6 +1,6 @@
 {
   "$comment": "Single source of truth for the GitHub profile README and wise-dream.site. Every measurement needs a method link, a commit and a date; render.py refuses entries without them.",
-  "updated": "2026-12-10",
+  "updated": "2026-12-13",
   "person": {
     "name": "Kamil Vinokurov",
     "headline": "Software engineer. I build products end to end and run them.",
@@ -111,32 +111,6 @@
         }
       ],
       "featured": true
-    },
-    {
-      "id": "veldria",
-      "name": "Veldria",
-      "area": "Release engineering and operations",
-      "url": "https://github.com/wise-dream/Veloren",
-      "repo": "wise-dream/Veloren",
-      "visibility": "public",
-      "summary": "My fork of [Veloren](https://veloren.net), the open-source voxel RPG. The game is the Veloren team's work. I built the layer that ships and runs it: releases, servers, accounts and a new login screen.",
-      "points": [
-        "A tag builds native Windows and Linux clients in CI. Checks on binaries and licences gate the release, and it is published only after the uploads are verified. The game host verifies the release again and publishes it atomically.",
-        "Pull-based deploys keep player data safe. A deploy is accepted only when the new server reports the right commit over the game protocol; otherwise data and the previous version are restored automatically. A fault-injection drill passed 27 of 27 checks.",
-        "A login server with per-player accounts, compatible with the unmodified client protocol, and a rewritten login screen in Rust."
-      ],
-      "stack": "Rust, GitHub Actions, Bash, Python, Docker, nginx, systemd",
-      "links": [
-        {
-          "label": "Fork",
-          "url": "https://github.com/wise-dream/Veloren"
-        },
-        {
-          "label": "Engineering note: the release pipeline",
-          "url": "notes/veldria-release-pipeline.md"
-        }
-      ],
-      "featured": true
     }
   ],
   "notes": [
@@ -159,11 +133,6 @@
       "title": "Keeping the clipboard alive after the app exits",
       "path": "notes/cornerclip-clipboard-ownership.md",
       "summary": "Ownership on Wayland's data-control protocol without deadlocking or resurrecting a password."
-    },
-    {
-      "title": "Builds and deploys that check themselves",
-      "path": "notes/veldria-release-pipeline.md",
-      "summary": "A release pipeline and pull-based deploys with protocol-level acceptance and automatic rollback, for a fork of a large Rust game."
     }
   ],
   "measurements": [
@@ -198,22 +167,6 @@
       "measured": "2026-12-10",
       "commit": "9644a4a",
       "method": "https://github.com/wise-dream/CornerClip/blob/main/.github/workflows/ci.yml"
-    },
-    {
-      "project": "veldria",
-      "metric": "Production server swap for release 0.1.1, from “Building server…” to “Deployed”",
-      "value": "about 40 s, reusing the image already accepted on the test world",
-      "measured": "2026-12-09",
-      "commit": "8e53ca6",
-      "method": "https://github.com/wise-dream/Veloren/commit/8e53ca62d25e"
-    },
-    {
-      "project": "veldria",
-      "metric": "Rollback drill with a server that crashes and one that reports the wrong version",
-      "value": "27 of 27 checks passed; rolled back in 33 s and 108 s",
-      "measured": "2026-12-07",
-      "commit": "2662294",
-      "method": "https://github.com/wise-dream/Veloren/blob/266229404/distribution/server/test-server/rollback-test.sh"
     }
   ]
 }

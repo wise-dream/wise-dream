@@ -92,7 +92,7 @@ sources.
 <!-- portfolio:measurements -->
 - **LinguaStack.** A worker killed with `kill -9` mid-book: time until another worker takes the book over.<br>
   Result: 105–116 s with the default 2-minute lease; 401 of 401 segments finished, none saved twice (3 runs).<br>
-  [How it was measured](https://github.com/wise-dream/LinguaStack/blob/main/scripts/bench-recovery.sh) · 2026-12-10 · `83ea0e5`
+  [How it was measured](https://github.com/wise-dream/LinguaStack/blob/main/scripts/bench-recovery.sh) · 2026-12-10 · `2c01280`
 - **Pocket Chess.** Moves re-sent after a dropped connection, 100 concurrent games on a local server.<br>
   Result: 60 of 60 applied exactly once; 4,400 of 4,400 moves accepted, no errors.<br>
   [How it was measured](https://github.com/wise-dream/PocketChess/tree/master/bench) · 2026-12-10 · `856c106`

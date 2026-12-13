@@ -141,7 +141,7 @@
       "metric": "A worker killed with `kill -9` mid-book: time until another worker takes the book over",
       "value": "105–116 s with the default 2-minute lease; 401 of 401 segments finished, none saved twice (3 runs)",
       "measured": "2026-12-10",
-      "commit": "83ea0e5",
+      "commit": "2c01280",
       "method": "https://github.com/wise-dream/LinguaStack/blob/main/scripts/bench-recovery.sh"
     },
     {

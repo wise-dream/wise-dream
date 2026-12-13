@@ -7,7 +7,8 @@
 Rust desktop and network software, and the release pipelines and servers behind them.
 
 Below are projects I can show. Each claim links to the code or to a write-up of how it was
-checked. Commercial work is not in public repositories, so it is not listed here.
+checked. Commercial work is not in public repositories; roles, dates and resumes are on
+[wise-dream.site](https://wise-dream.site/experience).
 
 [Email](mailto:kamilvinokurov@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kamil-vinokurov/) · [Telegram](https://t.me/Wise_Dream) · [wise-dream.site](https://wise-dream.site)
 

@@ -117,8 +117,7 @@ What the projects above are built with, not a list of everything I have touched:
 ## How this work is done
 
 Much of the code here was written with AI coding agents, mostly Claude Code, under my
-direction. Commits co-written by an agent say so in their `Co-Authored-By` trailers. The
-engineering notes cover what I decided and how each result was verified.
+direction. The engineering notes cover what I decided and how each result was verified.
 
 ---
 
